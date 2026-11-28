@@ -1,0 +1,25 @@
+{
+	"id": "bases-rollup-formulas",
+	"name": "Bases Rollup Formulas",
+	"version": "1.0.0",
+	"changes": [],
+	"tip": "Link task notes to a parent project note with parent: \"[[Project Name]]\" in YAML frontmatter, then run Open cross-note rollup inspector.",
+	"thanks": "Hi, I am Michael, a solo developer in Poland. Bases Rollup Formulas is one of over 170 small plugins that I make. Thank you for using it to roll up project numbers and task progress across your notes.",
+	"related": [
+		{
+			"id": "bases-row-deltas",
+			"name": "Bases Row Deltas",
+			"blurb": "Show each row number and its change from an earlier row in a Bases view."
+		},
+		{
+			"id": "bases-compact-cards",
+			"name": "Bases Compact Cards",
+			"blurb": "Tighten card padding, grid spacing, and property rows in Bases card views."
+		},
+		{
+			"id": "bases-filter-switches",
+			"name": "Bases Filter Switches",
+			"blurb": "Turn saved Bases filters on or off with switches."
+		}
+	]
+}

@@ -1,0 +1,55 @@
+[
+	{
+		"feature": "inspector",
+		"caption": "The Cross-Note Rollup Inspector shows COUNT, SUM, AVG, MIN, MAX, and PERCENT_DONE cards for Apollo.",
+		"note": "Projects/Apollo.md",
+		"eval": "(async()=>{const p=app.plugins.plugins['bases-rollup-formulas']; p.pro.signOut(); document.querySelectorAll('.modal-close-button').forEach(b=>b.click()); await new Promise(r=>setTimeout(r,150)); const f=app.vault.getAbstractFileByPath('Bases Rollup Formulas/Projects/Apollo.md'); p.openInspectorModal(f); for(let i=0;i<60;i++){ if(document.querySelectorAll('.brf-inspector-modal .brf-card').length>=6) return 'ready'; await new Promise(r=>setTimeout(r,100)); } throw new Error('Inspector cards did not render: modals='+document.querySelectorAll('.brf-inspector-modal').length+' cards='+document.querySelectorAll('.brf-card').length+' file='+(f?.path||'null')+' status='+(document.querySelector('.brf-status-banner')?.textContent||'none'));})()",
+		"wait": 400,
+		"after": "document.querySelector('.modal-close-button')?.click(); 'ok'"
+	},
+	{
+		"feature": "settings",
+		"caption": "The plugin Settings tab displays free rollup defaults and the Pro catalog value card.",
+		"note": "Projects/Apollo.md",
+		"eval": "(async()=>{const p=app.plugins.plugins['bases-rollup-formulas']; p.pro.signOut(); app.setting.open(); app.setting.openTabById('bases-rollup-formulas'); for(let i=0;i<60;i++){ if(document.querySelector('.pf-pro-value-card-cta')) return 'ready'; await new Promise(r=>setTimeout(r,100)); } throw new Error('Settings tab did not render');})()",
+		"wait": 400,
+		"after": "app.setting.close(); 'ok'"
+	},
+	{
+		"feature": "batch-sync",
+		"caption": "Pro vault-wide batch rollup sync previews before-and-after YAML diffs across matching project notes.",
+		"note": "Projects/Apollo.md",
+		"eval": "(async()=>{const p=app.plugins.plugins['bases-rollup-formulas']; p.pro.opts.http=async()=>({status:200,json:{data:{viewer:{login:'demo-reader'},user:{sponsorshipForViewerAsSponsor:{isActive:true,isOneTimePayment:false,tier:{name:'$5 a month',monthlyPriceInCents:500}}}}}}); app.secretStorage.setSecret('bases-rollup-formulas-github-token','gho_'+'0'.repeat(36)); await p.pro.refreshNow(); app.commands.executeCommandById('bases-rollup-formulas:batch-sync-rollups'); for(let i=0;i<60;i++){ if(document.querySelectorAll('.brf-batch-modal .brf-diff-item').length>=2) return 'ready'; await new Promise(r=>setTimeout(r,100)); } throw new Error('Batch sync modal did not render');})()",
+		"wait": 400,
+		"after": "document.querySelector('.modal-close-button')?.click(); app.plugins.plugins['bases-rollup-formulas'].pro.signOut(); 'ok'"
+	},
+	{
+		"feature": "what-pro",
+		"caption": "What Pro adds lets you try multi-field profiles, dry-run diff preview, and table exports on sample data.",
+		"note": "Projects/Apollo.md",
+		"eval": "(async()=>{const p=app.plugins.plugins['bases-rollup-formulas']; p.pro.signOut(); app.commands.executeCommandById('bases-rollup-formulas:what-pro-adds'); for(let i=0;i<60;i++){ if(document.querySelector('.pf-whatpro')) return 'ready'; await new Promise(r=>setTimeout(r,100)); } throw new Error('What Pro modal did not render');})()",
+		"wait": 400,
+		"after": "document.querySelector('.modal-close-button')?.click(); 'ok'"
+	},
+	{
+		"feature": "bases-rollup-formulas",
+		"caption": "Inspect cross-note rollups, open Settings, and preview Pro batch rollup sync.",
+		"frames": [
+			{
+				"note": "Projects/Apollo.md",
+				"eval": "(async()=>{const p=app.plugins.plugins['bases-rollup-formulas']; p.pro.signOut(); document.querySelectorAll('.modal-close-button').forEach(b=>b.click()); await new Promise(r=>setTimeout(r,150)); const f=app.vault.getAbstractFileByPath('Bases Rollup Formulas/Projects/Apollo.md'); p.openInspectorModal(f); for(let i=0;i<60;i++){ if(document.querySelectorAll('.brf-inspector-modal .brf-card').length>=6) return 'ready'; await new Promise(r=>setTimeout(r,100)); } throw new Error('Inspector frame failed: cards='+document.querySelectorAll('.brf-card').length);})()",
+				"hold": 1500
+			},
+			{
+				"note": "Projects/Apollo.md",
+				"eval": "(async()=>{const p=app.plugins.plugins['bases-rollup-formulas']; document.querySelector('.modal-close-button')?.click(); p.pro.opts.http=async()=>({status:200,json:{data:{viewer:{login:'demo-reader'},user:{sponsorshipForViewerAsSponsor:{isActive:true,isOneTimePayment:false,tier:{name:'$5 a month',monthlyPriceInCents:500}}}}}}); app.secretStorage.setSecret('bases-rollup-formulas-github-token','gho_'+'0'.repeat(36)); await p.pro.refreshNow(); app.commands.executeCommandById('bases-rollup-formulas:batch-sync-rollups'); for(let i=0;i<60;i++){ if(document.querySelectorAll('.brf-batch-modal .brf-diff-item').length>=2) return 'ready'; await new Promise(r=>setTimeout(r,100)); } throw new Error('Batch sync frame failed');})()",
+				"hold": 1500
+			},
+			{
+				"note": "Projects/Apollo.md",
+				"eval": "(async()=>{document.querySelector('.modal-close-button')?.click(); const p=app.plugins.plugins['bases-rollup-formulas']; p.pro.signOut(); app.commands.executeCommandById('bases-rollup-formulas:what-pro-adds'); for(let i=0;i<60;i++){ if(document.querySelector('.pf-whatpro')) return 'ready'; await new Promise(r=>setTimeout(r,100)); } throw new Error('What Pro frame failed');})()",
+				"hold": 1500
+			}
+		]
+	}
+]

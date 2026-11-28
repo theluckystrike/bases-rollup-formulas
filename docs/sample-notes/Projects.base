@@ -1,0 +1,14 @@
+filters:
+  and:
+    - file.inFolder("Projects")
+    - file.hasTag("project")
+views:
+  - type: table
+    name: Active projects
+    order:
+      - file.name
+      - status
+      - total_hours
+      - budget_spent
+      - tasks_done_pct
+      - open_blockers

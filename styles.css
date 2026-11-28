@@ -1,0 +1,215 @@
+/* Bases Rollup Formulas styles using native Obsidian CSS variables */
+
+.brf-inspector-modal,
+.brf-batch-modal,
+.brf-profile-modal {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-3);
+}
+
+.brf-header h2 {
+	margin: 0 0 var(--size-2-1);
+}
+
+.brf-subtitle {
+	margin: 0;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.brf-controls-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: var(--size-4-2);
+}
+
+.brf-control-group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2-1);
+}
+
+.brf-control-inline {
+	flex-direction: row;
+	align-items: center;
+	gap: var(--size-2-2);
+	align-self: end;
+	padding-bottom: var(--size-2-1);
+}
+
+.brf-label {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	font-weight: var(--font-medium);
+}
+
+.brf-input,
+.brf-select {
+	width: 100%;
+}
+
+.brf-status-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2);
+	padding: var(--size-2-2) var(--size-4-3);
+	border-radius: var(--radius-s);
+	background-color: var(--background-secondary);
+	color: var(--text-normal);
+	font-size: var(--font-ui-small);
+}
+
+.brf-cycle-badge {
+	padding: var(--size-2-1) var(--size-2-2);
+	border-radius: var(--radius-s);
+	background-color: var(--background-modifier-error);
+	color: var(--text-on-accent);
+	font-size: var(--font-ui-smaller);
+}
+
+.brf-cards-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+	gap: var(--size-4-2);
+}
+
+.brf-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	text-align: left;
+	height: auto;
+	padding: var(--size-4-3);
+	border: var(--border-width) solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background-color: var(--background-secondary);
+	cursor: pointer;
+	transition: border-color 120ms ease;
+}
+
+.brf-card-active {
+	border-color: var(--interactive-accent);
+	background-color: var(--background-primary-alt);
+}
+
+.brf-card-label {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	font-weight: var(--font-semibold);
+}
+
+.brf-card-value {
+	font-size: var(--font-ui-large);
+	font-weight: var(--font-bold);
+	color: var(--text-normal);
+	margin: var(--size-2-1) 0;
+}
+
+.brf-card-meta {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+
+.brf-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+}
+
+.brf-section-heading {
+	margin: var(--size-2-2) 0 0;
+	font-size: var(--font-ui-medium);
+}
+
+.brf-children-list,
+.brf-diff-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2-2);
+	max-height: 240px;
+	overflow-y: auto;
+}
+
+.brf-child-row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--size-4-2);
+	padding: var(--size-2-2) var(--size-4-2);
+	border: var(--border-width) solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+}
+
+.brf-profile-fields {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2-2);
+}
+
+.brf-profile-field-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+	gap: var(--size-2-2);
+	align-items: center;
+}
+
+.brf-child-link {
+	font-weight: var(--font-medium);
+	text-decoration: none;
+}
+
+.brf-child-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-2-1);
+}
+
+.brf-pill {
+	padding: 2px var(--size-2-2);
+	border-radius: var(--radius-s);
+	background-color: var(--background-secondary-alt);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.brf-diff-item {
+	padding: var(--size-2-2) var(--size-4-3);
+	border: var(--border-width) solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	background-color: var(--background-secondary);
+}
+
+.brf-diff-changed {
+	border-color: var(--interactive-accent);
+}
+
+.brf-diff-title {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-weight: var(--font-semibold);
+	margin-bottom: var(--size-2-1);
+}
+
+.brf-diff-line {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-normal);
+}
+
+.brf-diff-unchanged,
+.brf-empty {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	margin: 0;
+}
+
+.brf-demo-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-2-2);
+	margin-top: var(--size-2-2);
+}
