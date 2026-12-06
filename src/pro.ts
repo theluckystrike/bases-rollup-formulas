@@ -29,7 +29,8 @@ export const SPONSORS: SponsorsConfig = {
 export const PRO_UI = {
 	proSummary:
 		'Pro adds vault-wide batch rollup sync across .base or tag filters, custom multi-field rollup profiles, dry-run diff preview with one-click batch undo, and Markdown or CSV summary table export.',
-	priceText: 'Sponsor $9 a month, or $29 once. When you have paid $29 in total, Pro stays on.',
+	priceText:
+		'Sponsor $29 once for lifetime Pro or $9/mo (cancel anytime) across 278+ NoteMods plugins. When you have paid $29 in total, Pro stays on.',
 };
 
 export const BATCH_SYNC_PRO_LEAD = `Vault-wide batch rollup sync is a ${PRO_LABEL} feature.`;

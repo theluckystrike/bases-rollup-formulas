@@ -27,6 +27,7 @@ export class RollupInspectorModal extends Modal {
 	private statusEl: HTMLElement | null = null;
 	private aggSelectEl: HTMLSelectElement | null = null;
 	private latestResult: RollupResult | null = null;
+	private isClosed = false;
 
 	constructor(app: App, plugin: BasesRollupFormulasPlugin, targetFile: TFile) {
 		super(app);
@@ -41,6 +42,7 @@ export class RollupInspectorModal extends Modal {
 	}
 
 	onOpen(): void {
+		this.isClosed = false;
 		const { contentEl } = this;
 		contentEl.empty();
 		contentEl.addClass('brf-inspector-modal');
@@ -56,8 +58,9 @@ export class RollupInspectorModal extends Modal {
 
 		// Link mode select
 		const modeWrap = controls.createDiv({ cls: 'brf-control-group' });
-		modeWrap.createEl('label', { text: 'Link mode', cls: 'brf-label' });
-		const modeSelect = modeWrap.createEl('select', { cls: 'dropdown brf-select' });
+		const modeId = 'brf-inspector-link-mode';
+		modeWrap.createEl('label', { text: 'Link mode', cls: 'brf-label', attr: { for: modeId } });
+		const modeSelect = modeWrap.createEl('select', { cls: 'dropdown brf-select', attr: { id: modeId } });
 		const modeLabels: Record<LinkMode, string> = {
 			parent: 'Parent YAML property',
 			folder: 'Folder membership',
@@ -74,12 +77,14 @@ export class RollupInspectorModal extends Modal {
 
 		// Source property input
 		const srcWrap = controls.createDiv({ cls: 'brf-control-group' });
-		srcWrap.createEl('label', { text: 'Source property', cls: 'brf-label' });
+		const srcId = 'brf-inspector-source-prop';
+		srcWrap.createEl('label', { text: 'Source property', cls: 'brf-label', attr: { for: srcId } });
 		const srcInput = srcWrap.createEl('input', {
 			type: 'text',
 			cls: 'brf-input',
 			value: this.sourceProperty,
 			placeholder: 'hours',
+			attr: { id: srcId },
 		});
 		srcInput.addEventListener('input', () => {
 			this.sourceProperty = srcInput.value.trim();
@@ -88,12 +93,14 @@ export class RollupInspectorModal extends Modal {
 
 		// Target YAML property input
 		const tgtWrap = controls.createDiv({ cls: 'brf-control-group' });
-		tgtWrap.createEl('label', { text: 'Target YAML property', cls: 'brf-label' });
+		const tgtId = 'brf-inspector-target-prop';
+		tgtWrap.createEl('label', { text: 'Target YAML property', cls: 'brf-label', attr: { for: tgtId } });
 		const tgtInput = tgtWrap.createEl('input', {
 			type: 'text',
 			cls: 'brf-input',
 			value: this.targetProperty,
 			placeholder: 'total_hours',
+			attr: { id: tgtId },
 		});
 		tgtInput.addEventListener('input', () => {
 			this.targetProperty = tgtInput.value.trim();
@@ -101,8 +108,9 @@ export class RollupInspectorModal extends Modal {
 
 		// Aggregation select
 		const aggWrap = controls.createDiv({ cls: 'brf-control-group' });
-		aggWrap.createEl('label', { text: 'Write aggregation', cls: 'brf-label' });
-		const aggSelect = aggWrap.createEl('select', { cls: 'dropdown brf-select' });
+		const aggId = 'brf-inspector-agg';
+		aggWrap.createEl('label', { text: 'Write aggregation', cls: 'brf-label', attr: { for: aggId } });
+		const aggSelect = aggWrap.createEl('select', { cls: 'dropdown brf-select', attr: { id: aggId } });
 		this.aggSelectEl = aggSelect;
 		for (const agg of ALL_AGGREGATIONS) {
 			const opt = aggSelect.createEl('option', { value: agg, text: agg });
@@ -124,8 +132,14 @@ export class RollupInspectorModal extends Modal {
 			this.recomputeAndRender();
 		});
 
-		this.statusEl = contentEl.createDiv({ cls: 'brf-status-banner' });
-		this.cardsEl = contentEl.createDiv({ cls: 'brf-cards-grid' });
+		this.statusEl = contentEl.createDiv({
+			cls: 'brf-status-banner',
+			attr: { role: 'status', 'aria-live': 'polite' },
+		});
+		this.cardsEl = contentEl.createDiv({
+			cls: 'brf-cards-grid',
+			attr: { role: 'group', 'aria-label': 'Rollup aggregation previews' },
+		});
 
 		// Action bar
 		const actions = contentEl.createDiv({ cls: 'brf-actions' });
@@ -186,8 +200,15 @@ export class RollupInspectorModal extends Modal {
 		if (this.statusEl) {
 			this.statusEl.setText('Scanning linked child notes...');
 		}
-		this.allNotes = await this.plugin.collectVaultNotes();
-		this.recomputeAndRender();
+		try {
+			const notes = await this.plugin.collectVaultNotes();
+			if (this.isClosed) return;
+			this.allNotes = notes;
+			this.recomputeAndRender();
+		} catch {
+			if (this.isClosed) return;
+			this.statusEl?.setText('Could not scan vault notes right now.');
+		}
 	}
 
 	private buildPreviewProfile(): RollupProfile {
@@ -235,6 +256,7 @@ export class RollupInspectorModal extends Modal {
 				const card = this.cardsEl.createEl('button', {
 					type: 'button',
 					cls: isSelected ? 'brf-card brf-card-active' : 'brf-card',
+					attr: { 'aria-pressed': isSelected ? 'true' : 'false' },
 				});
 				card.dataset.aggregation = field.aggregation;
 				card.createDiv({ cls: 'brf-card-label', text: field.aggregation });
@@ -267,11 +289,18 @@ export class RollupInspectorModal extends Modal {
 					cls: 'brf-child-link',
 					text: child.basename,
 					href: '#',
+					attr: { 'aria-label': `Open child note ${child.basename}` },
 				});
-				link.addEventListener('click', (evt) => {
+				const openChild = (evt: Event): void => {
 					evt.preventDefault();
 					void this.app.workspace.openLinkText(child.path, this.targetFile.path, false);
 					this.close();
+				};
+				link.addEventListener('click', openChild);
+				link.addEventListener('keydown', (evt: KeyboardEvent) => {
+					if (evt.key === 'Enter' || evt.key === ' ') {
+						openChild(evt);
+					}
 				});
 				const meta = row.createDiv({ cls: 'brf-child-meta' });
 				if (this.sourceProperty) {
@@ -312,6 +341,12 @@ export class RollupInspectorModal extends Modal {
 	}
 
 	onClose(): void {
+		this.isClosed = true;
+		this.cardsEl = null;
+		this.childrenEl = null;
+		this.statusEl = null;
+		this.aggSelectEl = null;
+		this.contentEl.removeClass('brf-inspector-modal');
 		this.contentEl.empty();
 	}
 }

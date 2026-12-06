@@ -4,10 +4,17 @@ import { describe, expect, it } from 'vitest';
 import { Setting } from 'obsidian';
 import { App } from 'obsidian-test-mocks/obsidian';
 import { PRO_VALUE_HEADLINE, missingGates } from '../src/license/github-obsidian';
+import {
+	PRO_MONTHLY_CHECKOUT_URL_V2,
+	PRO_SPONSOR_CHECKOUT_URL_V2,
+	TIER2_CUTOFF_MS,
+	monthlySponsorUrl,
+	sponsorUrl,
+} from '../src/license/github';
 import BasesRollupFormulasPlugin from '../src/main';
 import { BasesRollupFormulasSettingTab, normalizeSettings } from '../src/settings';
 import { PRO_FEATURES } from '../src/pro-features';
-import { bindPro, resetPro, upgradeProUrl } from '../src/pro';
+import { PRO_UI, SPONSORS, bindPro, resetPro, upgradeProUrl } from '../src/pro';
 import { whatProFeatures } from '../src/what-pro';
 import { DEFAULT_PRO_PROFILES, buildBatchSyncPlan } from '../src/rollup-engine';
 import manifest from '../manifest.json';
@@ -213,5 +220,22 @@ describe('ProValueCard, Pro gates, and What Pro adds demos', () => {
 		);
 		expect(savedPath).toMatch(/^Rollup Summary .*\.md$/);
 		resetPro();
+	});
+
+	it('exposes dual $29 lifetime and $9/mo monthly checkout URLs with TIER2_CUTOFF_MS and 278+ NoteMods copy', () => {
+		expect(TIER2_CUTOFF_MS).toBe(Date.parse('2026-12-04T00:00:00Z'));
+		expect(PRO_SPONSOR_CHECKOUT_URL_V2).toContain('tier_id=690565&frequency=one-time');
+		expect(PRO_MONTHLY_CHECKOUT_URL_V2).toContain('tier_id=690564&frequency=recurring');
+		expect(sponsorUrl({ ...SPONSORS, source: 'bases-rollup-formulas' }, 'all')).toContain(
+			'tier_id=690565&frequency=one-time',
+		);
+		expect(monthlySponsorUrl({ ...SPONSORS, source: 'bases-rollup-formulas' }, 'all')).toContain(
+			'tier_id=690564&frequency=recurring',
+		);
+		expect(PRO_VALUE_HEADLINE).toContain('278+ NoteMods');
+		expect(PRO_UI.priceText).toContain('$29');
+		expect(PRO_UI.priceText).toContain('$9/mo');
+		expect(PRO_UI.priceText).toContain('cancel anytime');
+		expect(PRO_UI.priceText).toContain('278+ NoteMods');
 	});
 });

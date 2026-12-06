@@ -1,11 +1,11 @@
 {
   "id": "bases-rollup-formulas",
   "name": "Bases Rollup Formulas",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minAppVersion": "1.13.4",
   "description": "Roll up numeric properties and task progress from child notes into parent project notes.",
   "author": "Michael Lip",
   "authorUrl": "https://github.com/theluckystrike",
-  "fundingUrl": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565",
+  "fundingUrl": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time",
   "isDesktopOnly": false
 }
