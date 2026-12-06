@@ -170,6 +170,11 @@ describe('aggregations & coerceFiniteNumber', () => {
 		expect(coerceFiniteNumber(0)).toBe(0);
 		expect(coerceFiniteNumber(-4.25)).toBe(-4.25);
 		expect(coerceFiniteNumber(' 12.5 ')).toBe(12.5);
+		expect(coerceFiniteNumber('+12.5')).toBe(12.5);
+		expect(coerceFiniteNumber('$1,250.50')).toBe(1250.5);
+		expect(coerceFiniteNumber('-$2,000')).toBe(-2000);
+		expect(coerceFiniteNumber('1,500')).toBe(1500);
+		expect(coerceFiniteNumber('1,2')).toBeNull();
 		expect(coerceFiniteNumber(Number.NaN)).toBeNull();
 		expect(coerceFiniteNumber(Number.POSITIVE_INFINITY)).toBeNull();
 		expect(coerceFiniteNumber(true)).toBeNull();

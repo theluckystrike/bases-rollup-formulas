@@ -261,10 +261,16 @@ export function findChildNotes(
 	const collected = new Map<string, { note: RollupNoteInput; depth: number }>();
 	const cycles = new Set<string>();
 
+	const indexedLinks =
+		linkMode === 'parent' || linkMode === 'both'
+			? allNotes
+					.map((note) => ({ note, links: extractParentLinks(note.frontmatter, parentProperty) }))
+					.filter((entry) => entry.links.length > 0)
+			: [];
+
 	const directLinkedChildren = (node: RollupNoteInput): RollupNoteInput[] => {
 		const out: RollupNoteInput[] = [];
-		for (const candidate of allNotes) {
-			const links = extractParentLinks(candidate.frontmatter, parentProperty);
+		for (const { note: candidate, links } of indexedLinks) {
 			if (links.some((l) => matchesParentTarget(l, node))) {
 				out.push(candidate);
 			}
@@ -398,8 +404,9 @@ export function coerceFiniteNumber(val: unknown): number | null {
 	}
 	if (typeof val === 'string') {
 		const trimmed = val.trim();
-		if (/^-?\d+(?:\.\d+)?$/.test(trimmed)) {
-			const n = Number(trimmed);
+		if (/^[+-]?\$?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(trimmed)) {
+			const normalized = trimmed.replace(/[$,]/g, '');
+			const n = Number(normalized);
 			return Number.isFinite(n) ? n : null;
 		}
 	}

@@ -1,8 +1,11 @@
 {
 	"id": "bases-rollup-formulas",
 	"name": "Bases Rollup Formulas",
-	"version": "1.0.0",
-	"changes": [],
+	"version": "1.1.0",
+	"changes": [
+		"Added support for currency-formatted and comma-grouped numeric frontmatter strings such as $1,250.50 in rollups.",
+		"Pre-indexed parent link targets once per traversal to speed up recursive rollups on large vaults."
+	],
 	"tip": "Link task notes to a parent project note with parent: \"[[Project Name]]\" in YAML frontmatter, then run Open cross-note rollup inspector.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Bases Rollup Formulas is one of over 170 small plugins that I make. Thank you for using it to roll up project numbers and task progress across your notes.",
 	"related": [
